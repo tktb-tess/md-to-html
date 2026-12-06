@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { htmlToMd } from '../modules/htom.remote';
   import { addToast } from './global.svelte';
   import { onMount } from 'svelte';
 
@@ -10,9 +11,9 @@
   const delay = 500;
   let timeoutID: ReturnType<typeof setTimeout> | undefined;
 
-  const getProcessor = async () => {
-    const { processor } = await import('../modules/htom.remote');
-    return processor;
+  const renderMd = async () => {
+    const { mdText } = await htmlToMd(input);
+    output = mdText;
   };
 
   onMount(() => {
@@ -23,9 +24,7 @@
 
     if (input) {
       timeoutID = setTimeout(async () => {
-        const p = await getProcessor();
-        const v = await p.process(input);
-        output = v.toString();
+        await renderMd();
         timeoutID = undefined;
       }, delay);
     }
@@ -56,9 +55,8 @@
             } else {
               localStorage.removeItem(key);
             }
-            const p = await getProcessor();
-            const v = await p.process(input);
-            output = v.toString();
+
+            await renderMd();
             timeoutID = undefined;
           }, delay);
         }
@@ -74,9 +72,8 @@
 
       timeoutID = setTimeout(async () => {
         localStorage.removeItem(key);
-        const p = await getProcessor();
-        const v = await p.process(input);
-        output = v.toString();
+
+        await renderMd();
         timeoutID = undefined;
       }, 500);
     }}

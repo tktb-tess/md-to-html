@@ -78,9 +78,11 @@
   z-index: --value(--z-*);
 }
 
-@utility btn-theme-1 {
-  @apply text-accent hover-focus:bg-accent/15
-    transition-colors rounded-full px-6 py-1 border-2 border-accent;
+@layer conponents {
+  .btn-theme-1 {
+    @apply text-accent hover-focus:bg-accent/15
+      transition-colors rounded-full px-6 py-1 border-2 border-accent;
+  }
 }
 
 @layer base {
@@ -191,28 +193,12 @@
   textarea,
   pre,
   code,
-  input:where(
-    :not([type]),
-    [type='text'],
-    [type='number'],
-    [type='url'],
-    [type='email'],
-    [type='search'],
-    [type='tel']
-  ) {
+  input:where(:not([type]), [type='text']) {
     @apply font-mono;
   }
 
   textarea,
-  input:where(
-    :not([type]),
-    [type='text'],
-    [type='number'],
-    [type='url'],
-    [type='email'],
-    [type='search'],
-    [type='tel']
-  ) {
+  input:where(:not([type]), [type='text']) {
     @apply border border-border rounded p-1;
   }
 

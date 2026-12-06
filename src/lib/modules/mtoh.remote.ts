@@ -6,7 +6,7 @@ import rehypeSanitize from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
 import { query } from '$app/server';
 import * as v from 'valibot';
-import { Ok, Err } from './result';
+import { error } from '@sveltejs/kit';
 
 const MToH = unified()
   .use(remarkParse)
@@ -19,14 +19,9 @@ const MToH = unified()
 export const mdToHtml = query(v.string(), async (mdText) => {
   try {
     const v = await MToH.process(mdText);
-    return { htmlText: Ok(v.toString()) };
+    return { htmlText: v.toString() };
   } catch (e) {
     console.error(e);
-    
-    if (e instanceof Error) {
-      const { name, message } = e;
-      return Err({ name, message });
-    } 
-    return Err({ name: 'UnidentifiedError' });
+    error(400, e instanceof Error ? e.message : 'unidentified');
   }
 });

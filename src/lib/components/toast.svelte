@@ -32,8 +32,6 @@
             dismissToast(key);
           }}
         >
-          <span></span>
-          <span></span>
         </button>
       </div>
     {/each}
@@ -51,7 +49,7 @@
     .__toast-elem {
       @apply max-inline-120 inline-[calc(100%-2rem)] grid gap-2 p-4 animate-toast
         pointer-events-auto bg-main rounded leading-none border text-white;
-        grid-template-columns: auto 1rem;
+      grid-template-columns: auto 1rem;
 
       p {
         @apply m-0;
@@ -61,15 +59,17 @@
     .__dismiss-btn {
       @apply grid place-content-center;
 
-      > * {
+      &::before,
+      &::after {
+        content: '';
         @apply col-span-full row-span-full inline-4 border-b-2 border-current;
       }
 
-      > :first-child {
+      &::before {
         @apply rotate-45;
       }
 
-      > :last-child {
+      &::after {
         @apply -rotate-45;
       }
     }

@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite';
 import { sveltekit, type Config } from '@sveltejs/kit/vite';
-import tailwindcss from '@tailwindcss/vite';
 import cloudflare from '@sveltejs/adapter-cloudflare';
 
 const kitConfig: Config = {
@@ -15,7 +14,7 @@ const kitConfig: Config = {
 
 export default defineConfig(async (_env) => {
   return {
-    plugins: [sveltekit(kitConfig), tailwindcss()],
+    plugins: [sveltekit(kitConfig)],
     server: { port: 8000 },
     preview: { port: 8000 },
   };

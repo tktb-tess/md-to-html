@@ -1,8 +1,8 @@
 <script lang="ts">
-  import '../app.css';
   import Toast from '#lib/components/toast.svelte';
   import MdToHtml from '#lib/components/mdToHtml.svelte';
   import HtmlToMd from '#lib/components/htmlToMd.svelte';
+  import OGP from '#lib/components/OGP.svelte';
 
   type Mode = 'md-to-html' | 'html-to-md';
   const title = 'HTML ⇄ Markdown';
@@ -10,9 +10,7 @@
   let mode: Mode = $state('md-to-html');
 </script>
 
-<svelte:head>
-  <title>{title} | {subTitle}</title>
-</svelte:head>
+<OGP title={`${title} | ${subTitle}`} path={'/'} />
 
 <Toast />
 <div class="__container">
@@ -34,10 +32,8 @@
             id="mode-mtoh"
             type="radio"
             name="mode"
-            checked={mode === 'md-to-html'}
-            onclick={() => {
-              mode = 'md-to-html';
-            }}
+            value="md-to-html"
+            bind:group={mode}
           />
           <label for="mode-mtoh">Markdown → HTML</label>
         </div>
@@ -46,10 +42,8 @@
             id="mode-htom"
             type="radio"
             name="mode"
-            checked={mode === 'html-to-md'}
-            onclick={() => {
-              mode = 'html-to-md';
-            }}
+            value="html-to-md"
+            bind:group={mode}
           />
           <label for="mode-htom">HTML → Markdown</label>
         </div>
@@ -68,7 +62,8 @@
 
   @layer components {
     .__title {
-      @apply flex flex-col gap-2 my-heading items-center *:max-inline-full *:m-0 text-balance;
+      @apply flex flex-col gap-2 my-heading items-center
+        *:max-inline-full *:m-0 text-balance;
     }
 
     main {
@@ -85,25 +80,25 @@
 
     .btn-group {
       @apply flex justify-center gap-4 mt-paragraph flex-wrap;
+    }
 
-      .btn-item {
-        @apply block;
+    .btn-item {
+      @apply block;
 
-        > input {
-          @apply appearance-none sr-only;
-        }
+      > input {
+        @apply appearance-none sr-only;
+      }
 
-        > label {
-          @apply block cursor-pointer btn-theme-1;
-        }
+      > label {
+        @apply block cursor-pointer btn-theme-1;
+      }
 
-        > input:checked + label {
-          @apply bg-accent text-textinv;
-        }
+      > input:checked + label {
+        @apply bg-accent text-textinv;
+      }
 
-        > input:focus-visible + label {
-          @apply outline outline-text;
-        }
+      > input:focus-visible + label {
+        @apply outline outline-text;
       }
     }
   }
