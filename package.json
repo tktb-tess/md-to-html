@@ -1,5 +1,5 @@
 {
-  "name": "md-to-html",
+  "name": "md-html-convert",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -10,15 +10,16 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "build-preview": "vite build && vite preview",
+    "preview": "wrangler dev",
+    "build-preview": "vite build && wrangler dev",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "prepare": "svelte-kit sync || echo ''"
+    "prepare": "svelte-kit sync || echo ''",
+    "sync": "svelte-kit sync",
+    "tgen": "wrangler types"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/adapter-cloudflare": "^9.0.1",
     "@sveltejs/kit": "^3.4.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
     "@tailwindcss/vite": "^4.3.5",
     "@tsconfig/svelte": "^5.0.9",
     "@types/hast": "^3.0.5",
@@ -37,7 +38,8 @@
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "unified": "^11.0.5",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "wrangler": "^4.170.0"
   },
   "devEngines": {
     "packageManager": {

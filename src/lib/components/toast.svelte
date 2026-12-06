@@ -44,12 +44,14 @@
   @reference '../../app.css';
   @layer components {
     .__toast-root {
-      @apply fixed z-toast inset-0 flex flex-col gap-2 py-2 items-center *:max-inline-full pointer-events-none;
+      @apply fixed z-toast inset-0 flex flex-col gap-2 py-2 items-center
+        *:max-inline-full pointer-events-none;
     }
 
     .__toast-elem {
-      @apply max-inline-120 inline-[calc(100%-2rem)] grid gap-2 p-4 animate-toast pointer-events-auto bg-main rounded leading-none border text-white;
-      grid-template-columns: auto 1rem;
+      @apply max-inline-120 inline-[calc(100%-2rem)] grid gap-2 p-4 animate-toast
+        pointer-events-auto bg-main rounded leading-none border text-white;
+        grid-template-columns: auto 1rem;
 
       p {
         @apply m-0;

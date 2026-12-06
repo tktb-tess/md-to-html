@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "md-html-convert",
+  "compatibility_date": "2026-11-29",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "dev": { "port": 8000 },
+  "assets": {
+    "directory": ".svelte-kit/cloudflare/",
+    "binding": "ASSETS",
+  },
+}

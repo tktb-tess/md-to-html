@@ -1,11 +1,10 @@
 import { defineConfig } from 'vite';
 import { sveltekit, type Config } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
-import adapterStatic from '@sveltejs/adapter-static';
+import cloudflare from '@sveltejs/adapter-cloudflare';
 
 const kitConfig: Config = {
-  adapter: adapterStatic({ pages: 'dist', strict: true }),
-  paths: { base: '/md-to-html' },
+  adapter: cloudflare(),
   compilerOptions: {
     runes: (o) =>
       o.filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
@@ -14,7 +13,6 @@ const kitConfig: Config = {
   experimental: { remoteFunctions: true },
 };
 
-// https://vite.dev/config/
 export default defineConfig(async (_env) => {
   return {
     plugins: [sveltekit(kitConfig), tailwindcss()],
