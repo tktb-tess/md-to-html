@@ -1,14 +1,15 @@
+@layer properties, theme, base, components, utilities;
+@import 'https://api.tktb-tess.dev/fonts/Inter/font-face.css';
 @import 'tailwindcss';
 
 @font-face {
-  font-family: 'Local-Noto-Sans';
+  font-family: 'local-noto-sans';
   src: local('Noto Sans JP');
   font-display: swap;
 }
 
 @theme {
-  --font-sans:
-    'Inter-Variable', 'Arial', 'Local-Noto-Sans', sans-serif, system-ui;
+  --default-font-family: 'inter-variable', 'local-noto-sans', sans-serif;
 
   --color-violet-dark: oklch(from var(--color-violet-950) 20% 0.06 h);
 
@@ -73,10 +74,6 @@
   }
 }
 
-@utility feat-* {
-  font-feature-settings: --value(--feature-*);
-}
-
 @utility z-* {
   z-index: --value(--z-*);
 }
@@ -87,13 +84,13 @@
 }
 
 @layer base {
-  :root {
+  html {
     -webkit-tap-highlight-color: revert;
     line-break: strict;
     scrollbar-gutter: stable;
     text-spacing-trim: trim-start;
     text-autospace: normal;
-    @apply font-sans max-sm:text-sm wrap-anywhere scheme-light-dark;
+    @apply max-sm:text-sm wrap-anywhere scheme-light-dark;
   }
 
   [lang] {

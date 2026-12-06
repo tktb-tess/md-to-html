@@ -1,8 +1,12 @@
 {
   "name": "md-to-html",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.1.0",
   "type": "module",
+  "imports": {
+    "#lib": "./src/lib/index.ts",
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
@@ -12,14 +16,14 @@
     "prepare": "svelte-kit sync || echo ''"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.70.3",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "@tailwindcss/vite": "^4.3.3",
-    "@tsconfig/svelte": "^5.0.8",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tsconfig/svelte": "^5.0.9",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
-    "@types/node": "^24.19.2",
+    "@types/node": "^26.6.11",
     "rehype-parse": "^9.0.1",
     "rehype-remark": "^10.0.1",
     "rehype-sanitize": "^6.0.0",
@@ -28,18 +32,19 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "remark-stringify": "^11.0.0",
-    "svelte": "^5.57.3",
-    "svelte-check": "^4.7.7",
-    "tailwindcss": "^4.3.3",
+    "svelte": "^5.60.0",
+    "svelte-check": "^4.7.9",
+    "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "unified": "^11.0.5",
-    "vite": "^8.3.5"
+    "vite": "^8.4.1"
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.16.0",
+      "version": "12.26.0",
       "onFail": "download"
     }
-  }
+  },
+  "packageManager": "pnpm@12.26.0"
 }

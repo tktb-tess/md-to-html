@@ -4,11 +4,11 @@
 
   let input = $state('');
   let output = $state('');
-  
+
   const name = 'html-to-md';
   const key = 'mtoh_input';
   const delay = 500;
-  let timeoutID: ReturnType<typeof setTimeout> | null = null;
+  let timeoutID: ReturnType<typeof setTimeout> | undefined;
 
   const getProcessor = async () => {
     const { processor } = await import('../modules/htom');
@@ -26,15 +26,13 @@
         const p = await getProcessor();
         const v = await p.process(input);
         output = v.toString();
-        timeoutID = null;
+        timeoutID = undefined;
       }, delay);
     }
 
     return () => {
-      if (timeoutID != null) {
-        clearTimeout(timeoutID);
-        timeoutID = null;
-      }
+      clearTimeout(timeoutID);
+      timeoutID = undefined;
     };
   });
 </script>
@@ -50,10 +48,7 @@
         (v) => {
           input = v;
 
-          if (timeoutID != null) {
-            clearTimeout(timeoutID);
-            timeoutID = null;
-          }
+          clearTimeout(timeoutID);
 
           timeoutID = setTimeout(async () => {
             if (input) {
@@ -64,11 +59,10 @@
             const p = await getProcessor();
             const v = await p.process(input);
             output = v.toString();
-            timeoutID = null;
+            timeoutID = undefined;
           }, delay);
         }
-      }
-    ></textarea>
+      }></textarea>
   </div>
   <button
     class="__btn"
@@ -76,17 +70,14 @@
       ev.preventDefault();
       input = '';
 
-      if (timeoutID != null) {
-        clearTimeout(timeoutID);
-        timeoutID = null;
-      }
+      clearTimeout(timeoutID);
 
       timeoutID = setTimeout(async () => {
         localStorage.removeItem(key);
         const p = await getProcessor();
         const v = await p.process(input);
         output = v.toString();
-        timeoutID = null;
+        timeoutID = undefined;
       }, 500);
     }}
   >
