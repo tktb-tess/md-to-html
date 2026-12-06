@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type UserConfig } from 'vite';
 import { sveltekit, type Config } from '@sveltejs/kit/vite';
 import cloudflare from '@sveltejs/adapter-cloudflare';
 import tailwindcss from '@tailwindcss/vite';
@@ -13,10 +13,11 @@ const kitConfig: Config = {
   experimental: { remoteFunctions: true },
 };
 
-export default defineConfig(async (_env) => {
+export default defineConfig(async (_env): Promise<UserConfig> => {
   return {
     plugins: [sveltekit(kitConfig), tailwindcss()],
     server: { port: 8000 },
     preview: { port: 8000 },
+    build: { minify: 'oxc' },
   };
 });

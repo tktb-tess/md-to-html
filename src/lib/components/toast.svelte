@@ -39,21 +39,18 @@
 {/if}
 
 <style lang="postcss">
-  @reference '../../app.css';
+  @reference '#style';
+
   @layer components {
     .__toast-root {
-      @apply fixed z-toast inset-0 flex flex-col gap-2 py-2 items-center
-        *:max-inline-full pointer-events-none;
+      @apply fixed z-toast inset-0 grid gap-2 pbe-4 pe-4 place-content-end-safe
+        pointer-events-none;
     }
 
     .__toast-elem {
-      @apply max-inline-120 inline-[calc(100%-2rem)] grid gap-2 p-4 animate-toast
+      @apply grid gap-2 p-4 inline-80 max-inline-lvw animate-toast
         pointer-events-auto bg-main rounded leading-none border text-white;
       grid-template-columns: auto 1rem;
-
-      p {
-        @apply m-0;
-      }
     }
 
     .__dismiss-btn {

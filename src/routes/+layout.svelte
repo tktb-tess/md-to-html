@@ -1,8 +1,7 @@
 <script>
-  import '../app.css';
+  import '#style';
 
   const { children } = $props();
 </script>
 
 {@render children()}
-

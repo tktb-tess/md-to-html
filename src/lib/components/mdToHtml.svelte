@@ -1,84 +1,41 @@
 <script lang="ts">
   import { mdToHtml } from '#lib/modules/mtoh.remote.ts';
   import { addToast } from './global.svelte';
-  import { onMount } from 'svelte';
-
-  let input = $state('');
-  let output = $state('');
+  import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'md-to-html';
-  const key = 'htom_input';
-  const delay = 500;
-  let timeoutID: ReturnType<typeof setTimeout> | undefined;
-
-  const renderHtml = async () => {
-    const { htmlText } = await mdToHtml(input);
-    output = htmlText;
-  };
-
-  onMount(() => {
-    const v = localStorage.getItem(key);
-    if (v != null) {
-      input = v;
-    }
-
-    if (input) {
-      timeoutID = setTimeout(async () => {
-        await renderHtml();
-        timeoutID = undefined;
-      }, delay);
-    }
-
-    return () => {
-      clearTimeout(timeoutID);
-      timeoutID = undefined;
-    };
-  });
+  const [getInput, setInput] = runeStorage('mtoh_input', '');
+  let output = $state('');
 </script>
 
 <section aria-labelledby={name}>
   <h2 id={name}>Markdown → HTML</h2>
   <div class="__area-1">
     <label for="{name}-input">Markdown</label>
-    <textarea
-      id="{name}-input"
-      bind:value={
-        () => input,
-        (v) => {
-          input = v;
-
-          clearTimeout(timeoutID);
-
-          timeoutID = setTimeout(async () => {
-            if (input) {
-              localStorage.setItem(key, input);
-            } else {
-              localStorage.removeItem(key);
-            }
-
-            renderHtml();
-            timeoutID = undefined;
-          }, delay);
-        }
-      }></textarea>
+    <textarea id="{name}-input" bind:value={getInput, setInput}></textarea>
   </div>
-  <button
-    class="btn-theme-1 __btn"
-    onclick={(ev) => {
-      ev.preventDefault();
-      input = '';
+  <div class="__btns">
+    <button
+      class="btn-theme-1 __btn"
+      onclick={(ev) => {
+        ev.preventDefault();
+        setInput('');
+      }}
+    >
+      消去
+    </button>
+    <button
+      class="btn-theme-1 __btn"
+      onclick={async (ev) => {
+        ev.preventDefault();
 
-      clearTimeout(timeoutID);
-
-      timeoutID = setTimeout(async () => {
-        localStorage.removeItem(key);
-        await renderHtml();
-        timeoutID = undefined;
-      }, delay);
-    }}
-  >
-    消去
-  </button>
+        const { htmlText } = await mdToHtml(getInput());
+        output = htmlText;
+      }}
+    >
+      変換
+    </button>
+  </div>
   <p>↓↓↓</p>
   <div class="__area-1">
     <label for="{name}-parsed">Parsed HTML</label>
@@ -88,6 +45,7 @@
     class="btn-theme-1 __btn"
     onclick={(ev) => {
       ev.preventDefault();
+
       navigator.clipboard.writeText(output).then(
         () => addToast('Successfully copied!', 3000, 'info'),
         (e) => {
@@ -102,18 +60,27 @@
 </section>
 
 <style lang="postcss">
-  @reference '../../app.css';
+  @reference '#style';
+
   @layer components {
     section {
-      @apply text-center;
+      @apply grid gap-4;
     }
 
     .__area-1 {
-      @apply flex flex-col gap-1 inline-full mbs-paragraph;
+      @apply flex flex-col gap-1 inline-full;
+    }
+
+    textarea {
+      @apply scrollbar-thin;
+    }
+
+    .__btns {
+      @apply flex justify-center-safe gap-4;
     }
 
     .__btn {
-      @apply mbs-paragraph;
+      @apply justify-self-center-safe;
     }
   }
 </style>

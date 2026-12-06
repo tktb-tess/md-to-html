@@ -1,85 +1,41 @@
 <script lang="ts">
   import { htmlToMd } from '../modules/htom.remote';
   import { addToast } from './global.svelte';
-  import { onMount } from 'svelte';
-
-  let input = $state('');
-  let output = $state('');
+  import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'html-to-md';
-  const key = 'mtoh_input';
-  const delay = 500;
-  let timeoutID: ReturnType<typeof setTimeout> | undefined;
-
-  const renderMd = async () => {
-    const { mdText } = await htmlToMd(input);
-    output = mdText;
-  };
-
-  onMount(() => {
-    const v = localStorage.getItem(key);
-    if (v != null) {
-      input = v;
-    }
-
-    if (input) {
-      timeoutID = setTimeout(async () => {
-        await renderMd();
-        timeoutID = undefined;
-      }, delay);
-    }
-
-    return () => {
-      clearTimeout(timeoutID);
-      timeoutID = undefined;
-    };
-  });
+  const [getInput, setInput] = runeStorage('mtoh_input', '');
+  let output = $state('');
 </script>
 
 <section aria-labelledby={name}>
   <h2 id={name}>HTML → Markdown</h2>
   <div class="__area-1">
     <label for="{name}-input">HTML</label>
-    <textarea
-      id="{name}-input"
-      bind:value={
-        () => input,
-        (v) => {
-          input = v;
-
-          clearTimeout(timeoutID);
-
-          timeoutID = setTimeout(async () => {
-            if (input) {
-              localStorage.setItem(key, input);
-            } else {
-              localStorage.removeItem(key);
-            }
-
-            await renderMd();
-            timeoutID = undefined;
-          }, delay);
-        }
-      }></textarea>
+    <textarea id="{name}-input" bind:value={getInput, setInput}></textarea>
   </div>
-  <button
-    class="__btn"
-    onclick={(ev) => {
-      ev.preventDefault();
-      input = '';
 
-      clearTimeout(timeoutID);
-
-      timeoutID = setTimeout(async () => {
-        localStorage.removeItem(key);
-
-        await renderMd();
-        timeoutID = undefined;
-      }, 500);
-    }}
-  >
-    消去
-  </button>
+  <div class="__btns">
+    <button
+      class="__btn"
+      onclick={(ev) => {
+        ev.preventDefault();
+        setInput('');
+      }}
+    >
+      消去
+    </button>
+    <button
+      class="__btn"
+      onclick={async (ev) => {
+        ev.preventDefault();
+        const { mdText } = await htmlToMd(getInput());
+        output = mdText;
+      }}
+    >
+      変換
+    </button>
+  </div>
   <p>↓↓↓</p>
   <div class="__area-1">
     <label for="{name}-parsed">Parsed Markdown</label>
@@ -103,18 +59,27 @@
 </section>
 
 <style lang="postcss">
-  @reference '../../app.css';
+  @reference '#style';
+
   @layer components {
     section {
-      @apply text-center;
+      @apply grid gap-4;
     }
 
     .__area-1 {
-      @apply flex flex-col gap-1 inline-full mbs-paragraph;
+      @apply flex flex-col gap-1 inline-full;
+    }
+
+    textarea {
+      @apply scrollbar-thin;
+    }
+
+    .__btns {
+      @apply flex justify-center-safe gap-4;
     }
 
     .__btn {
-      @apply mbs-paragraph;
+      @apply justify-self-center-safe;
     }
   }
 </style>

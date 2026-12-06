@@ -5,7 +5,8 @@
   "type": "module",
   "imports": {
     "#lib": "./src/lib/index.ts",
-    "#lib/*": "./src/lib/*"
+    "#lib/*": "./src/lib/*",
+    "#style": "./src/app.css"
   },
   "scripts": {
     "dev": "vite",
@@ -15,6 +16,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "prepare": "svelte-kit sync || echo ''",
     "sync": "svelte-kit sync",
+    "dry-run": "wrangler deploy --dry-run --outdir dist",
     "tgen": "wrangler types"
   },
   "devDependencies": {
@@ -25,6 +27,7 @@
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
     "@types/node": "^26.6.11",
+    "devalue": "^6.0.4",
     "rehype-parse": "^9.0.1",
     "rehype-remark": "^10.0.1",
     "rehype-sanitize": "^6.0.0",

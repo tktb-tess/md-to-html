@@ -5,8 +5,13 @@
   "compatibility_flags": ["nodejs_compat"],
   "upload_source_maps": true,
   "dev": { "port": 8000 },
+  "routes": [
+    {
+      "pattern": "md-html-convert.tktb-tess.dev",
+      "custom_domain": true,
+    },
+  ],
   "assets": {
-    "directory": ".svelte-kit/cloudflare/",
-    "binding": "ASSETS",
+    "not_found_handling": "404-page",
   },
 }

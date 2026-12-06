@@ -20,9 +20,10 @@
       <p>{subTitle}</p>
     </hgroup>
   </header>
+  <aside class="l-side"></aside>
   <main>
     <section class="__select-mode" aria-labelledby="select-a-mode">
-      <h2 id="select-a-mode" class="text-xl">Select a mode</h2>
+      <h3 id="select-a-mode">Select a mode</h3>
       <div class="btn-group">
         <div class="btn-item">
           <input
@@ -52,23 +53,55 @@
       <HtmlToMd />
     {/if}
   </main>
+  <aside class="r-side"></aside>
 </div>
 
 <style lang="postcss">
   @reference '../app.css';
 
   @layer components {
-    .__title {
-      @apply flex flex-col gap-2 my-heading items-center
-        *:max-inline-full *:m-0 text-balance;
+    .__container {
+      @apply max-lg:flow-root lg:grid;
+
+      grid-template-areas:
+        'h h h'
+        'l m r';
+
+      grid-template-columns:
+        minmax(min(var(--spacing-min-side), 50%), 1fr)
+        minmax(0, var(--spacing-max-main))
+        minmax(min(var(--spacing-min-side), 50%), 1fr);
+
+      grid-template-rows: auto 1fr;
+    }
+
+    header {
+      grid-area: h;
+      @apply flow-root bg-side;
     }
 
     main {
-      @apply text-center pbe-36;
+      grid-area: m;
+      @apply grid gap-8 py-8 bg-main px-gutter min-block-lvh text-center;
+    }
+
+    .l-side {
+      grid-area: l;
+      @apply flow-root bg-side;
+    }
+
+    .r-side {
+      grid-area: r;
+      @apply flow-root bg-side;
+    }
+
+    .__title {
+      @apply flex flex-col gap-2 text-center
+        *:max-inline-full text-balance my-8;
     }
 
     .btn-group {
-      @apply flex justify-center gap-4 mt-paragraph flex-wrap;
+      @apply flex justify-center gap-4 flex-wrap;
     }
 
     .btn-item {
@@ -83,12 +116,16 @@
       }
 
       > input:checked + label {
-        @apply bg-accent text-textinv;
+        @apply bg-accent text-white;
       }
 
       > input:focus-visible + label {
         @apply outline outline-text;
       }
+    }
+
+    .__select-mode {
+      @apply flex flex-col gap-4;
     }
   }
 </style>

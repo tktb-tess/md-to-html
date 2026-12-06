@@ -13,7 +13,8 @@
 
   --color-violet-dark: oklch(from var(--color-violet-950) 20% 0.06 h);
 
-  --color-body: light-dark(var(--color-violet-100), var(--color-violet-950));
+  --color-side: light-dark(var(--color-violet-100), var(--color-violet-950));
+  --color-body: canvas;
   --color-main: canvas;
   --color-text: canvasText;
   --color-textinv: canvas;
@@ -42,11 +43,12 @@
   @keyframes --k-toast {
     from {
       opacity: 0;
-      transform: translateY(-15px);
+      translate: 25px 0;
     }
+
     to {
       opacity: 1;
-      transform: translateY(0);
+      translate: 0 0;
     }
   }
 
@@ -78,10 +80,10 @@
   z-index: --value(--z-*);
 }
 
-@layer conponents {
+@layer components {
   .btn-theme-1 {
-    @apply text-accent hover-focus:bg-accent/15
-      transition-colors rounded-full px-6 py-1 border-2 border-accent;
+    @apply text-accent hover-focus:bg-accent/15 transition-colors
+      rounded-full px-5 border border-accent;
   }
 }
 
@@ -108,31 +110,6 @@
 
   body {
     @apply flow-root bg-body text-text;
-  }
-
-  .__container {
-    @apply max-lg:flow-root lg:grid;
-
-    grid-template-areas:
-      'h h h'
-      '. m .';
-
-    grid-template-columns:
-      minmax(min(var(--spacing-min-side), 50%), 1fr)
-      minmax(0, var(--spacing-max-main))
-      minmax(min(var(--spacing-min-side), 50%), 1fr);
-
-    grid-template-rows: auto 1fr;
-  }
-
-  header {
-    grid-area: h;
-    @apply flow-root;
-  }
-
-  main {
-    grid-area: m;
-    @apply flow-root bg-main px-gutter min-block-lvh;
   }
 
   h1 {
@@ -170,18 +147,6 @@
     @apply font-semibold;
   }
 
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    @apply mbs-heading;
-  }
-
-  :not(li) > :where(p, ul, ol, pre) {
-    @apply mbs-paragraph;
-  }
-
   :not(li, ul, ol) > :where(ul, ol) {
     @apply ps-7;
   }
@@ -203,7 +168,7 @@
   }
 
   textarea {
-    @apply block-60;
+    @apply block-60 resize-none;
   }
 
   button {
