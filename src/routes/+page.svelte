@@ -21,9 +21,6 @@
     </hgroup>
   </header>
   <main>
-    <div class="__prev-link">
-      <a href="https://tktb-tess.github.io">戻る</a>
-    </div>
     <section class="__select-mode" aria-labelledby="select-a-mode">
       <h2 id="select-a-mode" class="text-xl">Select a mode</h2>
       <div class="btn-group">
@@ -35,7 +32,7 @@
             value="md-to-html"
             bind:group={mode}
           />
-          <label for="mode-mtoh">Markdown → HTML</label>
+          <label for="mode-mtoh" class="btn-theme-1">Markdown → HTML</label>
         </div>
         <div class="btn-item">
           <input
@@ -45,7 +42,7 @@
             value="html-to-md"
             bind:group={mode}
           />
-          <label for="mode-htom">HTML → Markdown</label>
+          <label for="mode-htom" class="btn-theme-1">HTML → Markdown</label>
         </div>
       </div>
     </section>
@@ -70,14 +67,6 @@
       @apply text-center pbe-36;
     }
 
-    .__prev-link {
-      @apply flex justify-center mt-paragraph;
-
-      > a {
-        @apply btn-theme-1;
-      }
-    }
-
     .btn-group {
       @apply flex justify-center gap-4 mt-paragraph flex-wrap;
     }
@@ -90,7 +79,7 @@
       }
 
       > label {
-        @apply block cursor-pointer btn-theme-1;
+        @apply block cursor-pointer;
       }
 
       > input:checked + label {

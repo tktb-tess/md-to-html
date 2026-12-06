@@ -86,7 +86,7 @@
     <textarea id="{name}-parsed" value={output} readonly></textarea>
   </div>
   <button
-    class="__btn"
+    class="btn-theme-1 __btn"
     onclick={(ev) => {
       ev.preventDefault();
       navigator.clipboard.writeText(output).then(
@@ -114,7 +114,7 @@
     }
 
     .__btn {
-      @apply mbs-paragraph btn-theme-1;
+      @apply mbs-paragraph;
     }
   }
 </style>
