@@ -4,7 +4,7 @@
   import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'html-to-md';
-  const [getInput, setInput] = runeStorage('mtoh_input', '');
+  const [getInput, setInput] = runeStorage('htom_input', '');
   let output = $state('');
 </script>
 
@@ -17,7 +17,7 @@
 
   <div class="__btns">
     <button
-      class="__btn"
+      class="btn-theme-1 __btn"
       onclick={(ev) => {
         ev.preventDefault();
         setInput('');
@@ -26,7 +26,7 @@
       消去
     </button>
     <button
-      class="__btn"
+      class="btn-theme-1 __btn"
       onclick={async (ev) => {
         ev.preventDefault();
         const { mdText } = await htmlToMd(getInput());
