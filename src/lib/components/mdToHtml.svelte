@@ -11,7 +11,7 @@
   let timeoutID: ReturnType<typeof setTimeout> | undefined;
 
   const getProcessor = async () => {
-    const { processor } = await import('../modules/mtoh');
+    const { processor } = await import('../modules/mtoh.remote');
     return processor;
   };
 

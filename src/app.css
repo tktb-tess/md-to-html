@@ -90,7 +90,7 @@
     scrollbar-gutter: stable;
     text-spacing-trim: trim-start;
     text-autospace: normal;
-    @apply max-sm:text-sm wrap-anywhere scheme-light-dark;
+    @apply wrap-anywhere scheme-light-dark max-sm:text-sm;
   }
 
   [lang] {
@@ -110,13 +110,16 @@
 
   .__container {
     @apply max-lg:flow-root lg:grid;
+
     grid-template-areas:
       'h h h'
       '. m .';
+
     grid-template-columns:
       minmax(min(var(--spacing-min-side), 50%), 1fr)
       minmax(0, var(--spacing-max-main))
       minmax(min(var(--spacing-min-side), 50%), 1fr);
+
     grid-template-rows: auto 1fr;
   }
 
