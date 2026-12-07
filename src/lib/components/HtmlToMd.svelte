@@ -1,46 +1,35 @@
 <script lang="ts">
-  import { htmlToMd } from '../modules/htom.remote';
+  import { htmlToMdForm } from '../modules/htom.remote';
   import { addToast } from './global.svelte';
   import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'html-to-md';
-  const [getInput, setInput] = runeStorage('', 'htom_input');
-  let output = $state('');
+  const input = runeStorage('', 'htom_input');
+  const output = $derived(htmlToMdForm.result?.mdText ?? '');
 </script>
 
 <section aria-labelledby={name}>
   <h2 id={name}>HTML → Markdown</h2>
-  <div class="__area-1">
-    <label for="{name}-input">HTML</label>
-    <textarea id="{name}-input" bind:value={getInput, setInput}></textarea>
-  </div>
 
-  <div class="__btns">
-    <button
-      class="btn-theme-1 __btn"
-      onclick={(ev) => {
-        ev.preventDefault();
-        setInput('');
-      }}
-    >
-      消去
-    </button>
-    <button
-      class="btn-theme-1 __btn"
-      onclick={async (ev) => {
-        ev.preventDefault();
-        const { mdText } = await htmlToMd(getInput());
-        output = mdText;
-      }}
-    >
-      変換
-    </button>
-  </div>
+  <form class="__area-1" {...htmlToMdForm}>
+    <label for="{name}-input">HTML</label>
+    <textarea
+      id="{name}-input"
+      bind:value={input.current}
+      {...htmlToMdForm.fields.htmlText.as('text')}></textarea>
+    <div class="__btns">
+      <button type="reset" class="btn-theme-1 __btn"> 消去 </button>
+      <button type="submit" class="btn-theme-1 __btn"> 変換 </button>
+    </div>
+  </form>
+
   <p>↓↓↓</p>
+
   <div class="__area-1">
     <label for="{name}-parsed">Parsed Markdown</label>
     <textarea id="{name}-parsed" value={output} readonly></textarea>
   </div>
+
   <button
     class="btn-theme-1 __btn"
     onclick={(ev) => {

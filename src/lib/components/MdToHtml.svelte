@@ -1,10 +1,10 @@
 <script lang="ts">
   import { mdToHtmlForm } from '#lib/modules/mtoh.remote.ts';
   import { addToast } from './global.svelte';
-  import { runeStorage2 } from '#lib/modules/storage.svelte.ts';
+  import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'md-to-html';
-  const input = runeStorage2('', 'mtoh_input');
+  const input = runeStorage('', 'mtoh_input');
   const output = $derived(mdToHtmlForm.result?.htmlText ?? '');
 </script>
 
