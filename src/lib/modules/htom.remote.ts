@@ -4,7 +4,7 @@ import rehypeRemark from 'rehype-remark';
 import rehypeSanitize from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
 import rehypeParse from 'rehype-parse';
-import { query, form } from '$app/server';
+import { command } from '$app/server';
 import * as v from 'valibot';
 import { error } from '@sveltejs/kit';
 
@@ -19,14 +19,7 @@ const processor = unified()
     rule: '-',
   });
 
-export const htmlToMd = query(v.string(), async (htmlText) => {
-  const v = await processor.process(htmlText);
-  return { mdText: v.toString() };
-});
-
-const schema = v.object({ htmlText: v.string() });
-
-export const htmlToMdForm = form(schema, async ({ htmlText }) => {
+export const htmlToMd = command(v.string(), async (htmlText) => {
   try {
     const v = await processor.process(htmlText);
     return { mdText: v.toString() };

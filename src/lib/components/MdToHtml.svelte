@@ -1,27 +1,48 @@
 <script lang="ts">
-  import { mdToHtmlForm } from '#lib/modules/mtoh.remote.ts';
+  import { mdToHtml } from '#lib/modules/mtoh.remote.ts';
   import { addToast } from './global.svelte';
   import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'md-to-html';
   const input = runeStorage('', 'mtoh_input');
-  const output = $derived(mdToHtmlForm.result?.htmlText ?? '');
+  let output = $state('');
+
+  const convert = async () => {
+    const { htmlText } = await mdToHtml(input.current);
+    output = htmlText;
+  };
 </script>
 
 <section aria-labelledby={name}>
   <h2 id={name}>Markdown → HTML</h2>
 
-  <form class="__area-1" {...mdToHtmlForm}>
+  <div class="__area-1">
     <label for="{name}-input">Markdown</label>
-    <textarea
-      id="{name}-input"
-      bind:value={input.current}
-      {...mdToHtmlForm.fields.mdText.as('text')}></textarea>
-    <div class="__btns">
-      <button class="btn-theme-1 __btn" type="reset">消去</button>
-      <button class="btn-theme-1 __btn" type="submit">変換</button>
-    </div>
-  </form>
+    <textarea id="{name}-input" bind:value={input.current}></textarea>
+  </div>
+
+  <div class="__btns">
+    <button
+      class="btn-theme-1 __btn"
+      type="button"
+      onclick={(ev) => {
+        ev.preventDefault();
+        input.current = '';
+      }}
+    >
+      消去
+    </button>
+    <button
+      class="btn-theme-1 __btn"
+      type="button"
+      onclick={async (ev) => {
+        ev.preventDefault();
+        await convert();
+      }}
+    >
+      変換
+    </button>
+  </div>
 
   <p>↓↓↓</p>
 

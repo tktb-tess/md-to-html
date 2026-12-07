@@ -1,27 +1,48 @@
 <script lang="ts">
-  import { htmlToMdForm } from '../modules/htom.remote';
+  import { htmlToMd } from '../modules/htom.remote';
   import { addToast } from './global.svelte';
   import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'html-to-md';
   const input = runeStorage('', 'htom_input');
-  const output = $derived(htmlToMdForm.result?.mdText ?? '');
+  let output = $state('');
+
+  const convert = async () => {
+    const { mdText } = await htmlToMd(input.current);
+    output = mdText;
+  };
 </script>
 
 <section aria-labelledby={name}>
   <h2 id={name}>HTML → Markdown</h2>
 
-  <form class="__area-1" {...htmlToMdForm}>
+  <div class="__area-1">
     <label for="{name}-input">HTML</label>
-    <textarea
-      id="{name}-input"
-      bind:value={input.current}
-      {...htmlToMdForm.fields.htmlText.as('text')}></textarea>
-    <div class="__btns">
-      <button type="reset" class="btn-theme-1 __btn"> 消去 </button>
-      <button type="submit" class="btn-theme-1 __btn"> 変換 </button>
-    </div>
-  </form>
+    <textarea id="{name}-input" bind:value={input.current}></textarea>
+  </div>
+
+  <div class="__btns">
+    <button
+      type="reset"
+      class="btn-theme-1 __btn"
+      onclick={(ev) => {
+        ev.preventDefault();
+        input.current = '';
+      }}
+    >
+      消去
+    </button>
+    <button
+      type="submit"
+      class="btn-theme-1 __btn"
+      onclick={async (ev) => {
+        ev.preventDefault();
+        await convert();
+      }}
+    >
+      変換
+    </button>
+  </div>
 
   <p>↓↓↓</p>
 
@@ -56,7 +77,7 @@
     }
 
     .__area-1 {
-      @apply flex flex-col gap-1 inline-full;
+      @apply flex flex-col gap-2 inline-full;
     }
 
     textarea {
