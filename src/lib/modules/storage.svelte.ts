@@ -5,6 +5,7 @@ export const runeStorage = <T>(
   key: string,
 ): {
   current: T;
+  update: (f: (old: T) => T) => void;
 } => {
   let val = $state(initValue);
   let inited = $state(false);
@@ -34,6 +35,9 @@ export const runeStorage = <T>(
     },
     set current(newVal) {
       val = newVal;
+    },
+    update(f) {
+      val = f(val);
     },
   };
 };

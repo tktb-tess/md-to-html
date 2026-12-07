@@ -117,7 +117,7 @@
       }
 
       > input:checked + label {
-        @apply bg-accent text-white;
+        @apply bg-accent text-textinv;
       }
 
       > input:focus-visible + label {

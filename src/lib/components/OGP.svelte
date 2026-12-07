@@ -1,5 +1,6 @@
 <script lang="ts">
   import { BASE_URL } from '#lib/modules/const.ts';
+  import { asset } from '$app/paths';
 
   interface Props {
     readonly title: string;
@@ -9,7 +10,7 @@
 
   const { title, path, description = title }: Props = $props();
   const pageURL = $derived(new URL(path, BASE_URL).href);
-  const linkCardURL = new URL('/link_card.png', BASE_URL).href;
+  const linkCardURL = asset('link-card.png');
 </script>
 
 <svelte:head>

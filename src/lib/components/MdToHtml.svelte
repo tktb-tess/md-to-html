@@ -78,7 +78,7 @@
     }
 
     .__area-1 {
-      @apply flex flex-col gap-1 inline-full;
+      @apply flex flex-col gap-2 inline-full;
     }
 
     textarea {

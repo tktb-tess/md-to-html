@@ -23,7 +23,7 @@
 
   <div class="__btns">
     <button
-      type="reset"
+      type="button"
       class="btn-theme-1 __btn"
       onclick={(ev) => {
         ev.preventDefault();
@@ -33,7 +33,7 @@
       消去
     </button>
     <button
-      type="submit"
+      type="button"
       class="btn-theme-1 __btn"
       onclick={async (ev) => {
         ev.preventDefault();
@@ -53,6 +53,7 @@
 
   <button
     class="btn-theme-1 __btn"
+    type="button"
     onclick={(ev) => {
       ev.preventDefault();
       navigator.clipboard.writeText(output).then(
