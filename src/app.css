@@ -3,13 +3,13 @@
 @import 'tailwindcss';
 
 @font-face {
-  font-family: 'local-noto-sans';
-  src: local('Noto Sans JP');
+  font-family: 'noto-sans-jp';
+  src: local('Noto Sans JP'), local('Noto Sans CJK JP');
   font-display: swap;
 }
 
 @theme {
-  --default-font-family: 'inter-variable', 'local-noto-sans', sans-serif;
+  --default-font-family: 'inter-variable', 'noto-sans-jp', sans-serif;
 
   --color-violet-dark: oklch(from var(--color-violet-950) 20% 0.06 h);
 
@@ -130,17 +130,17 @@
 
   h5,
   h6 {
-    @apply text-base;
+    @apply text-lg;
   }
 
   h2,
   h3,
-  h4 {
+  h4,
+  h5,
+  h6 {
     @apply font-normal;
   }
 
-  h5,
-  h6,
   b,
   strong,
   th {

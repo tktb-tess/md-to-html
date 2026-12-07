@@ -1,23 +1,24 @@
 <script lang="ts">
-  import Toast from '#lib/components/toast.svelte';
-  import MdToHtml from '#lib/components/mdToHtml.svelte';
-  import HtmlToMd from '#lib/components/htmlToMd.svelte';
+  import Toast from '#lib/components/Toast.svelte';
+  import MdToHtml from '#lib/components/MdToHtml.svelte';
+  import HtmlToMd from '#lib/components/HtmlToMd.svelte';
   import OGP from '#lib/components/OGP.svelte';
 
-  type Mode = 'md-to-html' | 'html-to-md';
   const title = 'HTML ⇄ Markdown';
   const subTitle = 'HTML と Markdown の変換';
-  let mode: Mode = $state('md-to-html');
+
+  type Mode = 'md-to-html' | 'html-to-md';
+  let mode = $state<Mode>('md-to-html');
 </script>
 
-<OGP title={`${title} | ${subTitle}`} path={'/'} />
+<OGP {title} description={subTitle} path={'/'} />
 
 <Toast />
 <div class="__container">
   <header>
     <hgroup class="__title">
       <h1>{title}</h1>
-      <p>{subTitle}</p>
+      <p>〜 {subTitle} 〜</p>
     </hgroup>
   </header>
   <aside class="l-side"></aside>
@@ -57,7 +58,7 @@
 </div>
 
 <style lang="postcss">
-  @reference '../app.css';
+  @reference '#style';
 
   @layer components {
     .__container {

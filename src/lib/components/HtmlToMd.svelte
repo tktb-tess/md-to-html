@@ -4,7 +4,7 @@
   import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'html-to-md';
-  const [getInput, setInput] = runeStorage('htom_input', '');
+  const [getInput, setInput] = runeStorage('', 'htom_input');
   let output = $state('');
 </script>
 

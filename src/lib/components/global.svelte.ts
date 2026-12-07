@@ -9,13 +9,13 @@ export interface Toast {
   timeoutID: ReturnType<typeof setTimeout>;
 }
 
-const __BRAND__ = Symbol('toast-id');
+const __TOAST_ID = Symbol('toast-id');
 
-type ID = string & { readonly [__BRAND__]: unknown };
-
-const getId = () => {
-  return crypto.randomUUID() as ID;
+export type ID = string & {
+  readonly [__TOAST_ID]: unknown;
 };
+
+const getId = () => crypto.randomUUID() as ID;
 
 export const toasts = new SvelteMap<ID, Toast>();
 

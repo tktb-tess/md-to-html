@@ -1,48 +1,37 @@
 <script lang="ts">
-  import { mdToHtml } from '#lib/modules/mtoh.remote.ts';
+  import { mdToHtmlForm } from '#lib/modules/mtoh.remote.ts';
   import { addToast } from './global.svelte';
-  import { runeStorage } from '#lib/modules/storage.svelte.ts';
+  import { runeStorage2 } from '#lib/modules/storage.svelte.ts';
 
   const name = 'md-to-html';
-  const [getInput, setInput] = runeStorage('mtoh_input', '');
-  let output = $state('');
+  const input = runeStorage2('', 'mtoh_input');
+  const output = $derived(mdToHtmlForm.result?.htmlText ?? '');
 </script>
 
 <section aria-labelledby={name}>
   <h2 id={name}>Markdown → HTML</h2>
-  <div class="__area-1">
-    <label for="{name}-input">Markdown</label>
-    <textarea id="{name}-input" bind:value={getInput, setInput}></textarea>
-  </div>
-  <div class="__btns">
-    <button
-      class="btn-theme-1 __btn"
-      onclick={(ev) => {
-        ev.preventDefault();
-        setInput('');
-      }}
-    >
-      消去
-    </button>
-    <button
-      class="btn-theme-1 __btn"
-      onclick={async (ev) => {
-        ev.preventDefault();
 
-        const { htmlText } = await mdToHtml(getInput());
-        output = htmlText;
-      }}
-    >
-      変換
-    </button>
-  </div>
+  <form class="__area-1" {...mdToHtmlForm}>
+    <label for="{name}-input">Markdown</label>
+    <textarea
+      id="{name}-input"
+      bind:value={input.current}
+      {...mdToHtmlForm.fields.mdText.as('text')}></textarea>
+    <div class="__btns">
+      <button class="btn-theme-1 __btn" type="reset">消去</button>
+      <button class="btn-theme-1 __btn" type="submit">変換</button>
+    </div>
+  </form>
+
   <p>↓↓↓</p>
+
   <div class="__area-1">
     <label for="{name}-parsed">Parsed HTML</label>
-    <textarea id="{name}-parsed" value={output} readonly></textarea>
+    <textarea id="{name}-parsed" readonly value={output}></textarea>
   </div>
   <button
     class="btn-theme-1 __btn"
+    type="button"
     onclick={(ev) => {
       ev.preventDefault();
 
