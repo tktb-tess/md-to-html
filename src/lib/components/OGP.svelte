@@ -10,7 +10,7 @@
 
   const { title, path, description = title }: Props = $props();
   const pageURL = $derived(new URL(path, BASE_URL).href);
-  const linkCardURL = asset('link-card.png');
+  const linkCardURL = new URL(asset('link_card.png'), BASE_URL).href;
 </script>
 
 <svelte:head>
@@ -25,5 +25,4 @@
   <meta name="twitter:title" content={title} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={linkCardURL} />
-  <title>{title}</title>
 </svelte:head>

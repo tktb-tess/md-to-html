@@ -11,6 +11,10 @@
   let mode = $state<Mode>('md-to-html');
 </script>
 
+<svelte:head>
+  <title>{title} | {subTitle}</title>
+</svelte:head>
+
 <OGP {title} description={subTitle} path={'/'} />
 
 <Toast />
