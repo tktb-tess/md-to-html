@@ -5,9 +5,12 @@ import {
 } from '@tktb-tess/util-fns/compression';
 import { onMount } from 'svelte';
 
+export type StorageType = 'localStorage' | 'sessionStorage';
+
 export const runeStorage = <T>(
   initValue: T,
   key: string,
+  type: StorageType = 'localStorage',
 ): {
   current: T;
   update: (f: (old: T) => T) => void;
@@ -18,13 +21,20 @@ export const runeStorage = <T>(
 
   onMount(async () => {
     try {
-      const v = localStorage.getItem(key);
+      let v: string | null;
+
+      if (type === 'localStorage') {
+        v = localStorage.getItem(key);
+      } else {
+        v = sessionStorage.getItem(key);
+      }
 
       if (v != null) {
         val = D.parse(await decompressString(v)) as T;
       }
     } catch (e) {
       console.error(e);
+      console.error('failed to get item');
     } finally {
       inited = true;
     }
@@ -37,9 +47,15 @@ export const runeStorage = <T>(
     id = setTimeout(async () => {
       try {
         const com = await compressString(D.stringify(_val));
-        localStorage.setItem(key, com);
+
+        if (type === 'localStorage') {
+          localStorage.setItem(key, com);
+        } else {
+          sessionStorage.setItem(key, com);
+        }
       } catch (e) {
         console.error(e);
+        console.error('failed to set item');
       } finally {
         id = undefined;
       }
