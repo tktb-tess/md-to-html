@@ -1,4 +1,9 @@
-import * as Devalue from 'devalue';
+import * as D from 'devalue';
+import {
+  compressString,
+  decompressString,
+} from '@tktb-tess/util-fns/compression';
+import { onMount } from 'svelte';
 
 export const runeStorage = <T>(
   initValue: T,
@@ -9,24 +14,38 @@ export const runeStorage = <T>(
 } => {
   let val = $state(initValue);
   let inited = $state(false);
+  let id: ReturnType<typeof setTimeout> | undefined;
+
+  onMount(async () => {
+    try {
+      const v = localStorage.getItem(key);
+
+      if (v != null) {
+        val = D.parse(await decompressString(v)) as T;
+      }
+    } catch (e) {
+      console.error(e);
+    } finally {
+      inited = true;
+    }
+  });
 
   $effect(() => {
-    if (inited) {
+    if (!inited) return;
+    const _val = val;
+
+    id = setTimeout(async () => {
       try {
-        localStorage.setItem(key, Devalue.stringify(val));
-      } catch (e) {
-        console.error(e);
-      }
-    } else {
-      try {
-        const s = localStorage.getItem(key);
-        if (s) val = Devalue.parse(s) as T;
+        const com = await compressString(D.stringify(_val));
+        localStorage.setItem(key, com);
       } catch (e) {
         console.error(e);
       } finally {
-        inited = true;
+        id = undefined;
       }
-    }
+    }, 100);
+
+    return () => clearTimeout(id);
   });
 
   return {

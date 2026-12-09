@@ -1,12 +1,13 @@
+import { command } from '$app/server';
+import { error } from '@sveltejs/kit';
+
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import rehypeStringify from 'rehype-stringify';
 import remarkRehype from 'remark-rehype';
 import rehypeSanitize from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
-import { command } from '$app/server';
 import * as v from 'valibot';
-import { error } from '@sveltejs/kit';
 
 const MToH = unified()
   .use(remarkParse)
@@ -22,6 +23,6 @@ export const mdToHtml = command(v.string(), async (mdText) => {
     return { htmlText: v.toString() };
   } catch (e) {
     console.error(e);
-    error(400, e instanceof Error ? e.message : 'unidentified');
+    error(500, e instanceof Error ? e.message : 'unidentified');
   }
 });

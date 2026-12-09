@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { htmlToMd } from '../modules/htom.remote';
-  import { addToast } from './global.svelte';
+  import { htmlToMd } from '#lib/remotes/htom.remote.ts';
+  import { addToast } from '#lib/components/global.svelte.ts';
   import { runeStorage } from '#lib/modules/storage.svelte.ts';
 
   const name = 'html-to-md';
@@ -70,7 +70,7 @@
 </section>
 
 <style lang="postcss">
-  @reference '#style';
+  @reference '#style/app.css';
 
   @layer components {
     section {

@@ -6,7 +6,7 @@
   "imports": {
     "#lib": "./src/lib/index.ts",
     "#lib/*": "./src/lib/*",
-    "#style": "./src/app.css"
+    "#style/*": "./src/style/*"
   },
   "scripts": {
     "dev": "vite",
@@ -21,7 +21,7 @@
   },
   "devDependencies": {
     "@sveltejs/adapter-cloudflare": "^9.0.1",
-    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/kit": "^3.5.0",
     "@tailwindcss/vite": "^4.3.5",
     "@tktb-tess/util-fns": "^0.13.9",
     "@tsconfig/svelte": "^5.0.9",
@@ -37,14 +37,14 @@
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
     "remark-stringify": "^11.0.0",
-    "svelte": "^5.60.0",
+    "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
     "unified": "^11.0.5",
-    "valibot": "^1.5.0",
+    "valibot": "^1.6.0",
     "vite": "^8.4.1",
-    "wrangler": "^4.170.0"
+    "wrangler": "^4.171.0"
   },
   "devEngines": {
     "packageManager": {

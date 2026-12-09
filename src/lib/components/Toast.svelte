@@ -39,7 +39,7 @@
 {/if}
 
 <style lang="postcss">
-  @reference '#style';
+  @reference '#style/app.css';
 
   @layer components {
     .__toast-root {
